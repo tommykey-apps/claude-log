@@ -70,6 +70,8 @@ IAM → Roles → Create role → Trusted entity type で Custom trust policy �
 
 信頼するのは、このリポジトリの `v` で始まるタグで動いた GitHub Actions だけ。main への push やプルリクエストでは入れない。
 
+条件の `sub` は `repo:tommykey-apps@<組織の ID>/claude-log@<リポジトリの ID>:ref:refs/tags/v*` の形にする。このリポジトリは ID 入りの変わらない形式 (immutable subject) のトークンを発行するため、`repo:tommykey-apps/claude-log:...` では一致しない。形式は `gh api repos/tommykey-apps/claude-log/actions/oidc/customization/sub` の `sub_claim_prefix` で確かめられる。
+
 権限は付けずに作り、名前は `claude-log-deploy-role`。作った後に Add permissions → Create inline policy → JSON で `~/claude-log-deploy-policy.json` を貼り、名前を `claude-log-deploy` にする。
 
 | 許可 | 範囲 | 理由 |
