@@ -6,9 +6,10 @@ Claude Code の会話記録を保存して検索するアプリ。自分の Tail
 
 ![構成図](docs/architecture.svg)
 
-1. 自宅 PC の Claude Code が、セッションの終わりに会話記録をアプリへ送る。Claude 自身も MCP で過去の会話を検索する
-2. iPhone のブラウザから検索画面を開く。どちらも Tailscale の WireGuard 経由で、EC2 のセキュリティグループは受信ルールを持たない
-3. アプリは原本を S3 ゲートウェイエンドポイント経由で S3 に保存し、索引を EBS 上の SQLite FTS5 に置く。S3 のバケットはエンドポイント経由以外の読み書きを拒否する
+1. 自宅 PC で `claude-log import -server http://claude-log` を実行し、会話記録をアプリへ送る。Claude 自身も MCP で過去の会話を検索する
+2. iPhone のブラウザで `http://claude-log/` を開く。どちらも Tailscale の WireGuard 経由で、EC2 のセキュリティグループは受信ルールを持たない
+3. アプリは索引 (SQLite FTS5) と原本を EBS に置く。S3 への原本の保存は未実装で、バケットとエンドポイントだけ用意してある
+4. `v` で始まるタグを push すると、GitHub Actions が OIDC で IAM ロール claude-log-deploy-role に入り、SSM ドキュメント claude-log-deploy を EC2 で実行してリリースに入れ替える
 
 > [docs/architecture.drawio](docs/architecture.drawio) を draw.io で開くと編集できる。
 > 図を更新したら `xvfb-run -a drawio -x -f svg -o docs/architecture.svg docs/architecture.drawio` で書き出して commit する。
