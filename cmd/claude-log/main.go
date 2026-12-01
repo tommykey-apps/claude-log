@@ -25,6 +25,8 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/aws/aws-sdk-go-v2/config"
+	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/tommykey-apps/claude-log/internal/archive"
 	"github.com/tommykey-apps/claude-log/internal/index"
 	"github.com/tommykey-apps/claude-log/internal/mcpserver"
@@ -69,6 +71,7 @@ func serve(args []string) error {
 	port := fs.String("port", "8080", "-iface を使うときのポート")
 	data := fs.String("data", "data", "索引と原本を置くディレクトリ")
 	allow := fs.String("allow", "", "受け付ける接続元 (CIDR をカンマ区切り)。空なら制限しない")
+	bucket := fs.String("s3-bucket", os.Getenv("CLAUDE_LOG_S3_BUCKET"), "原本も置く S3 バケット。空なら data の下にだけ置く (既定は環境変数 CLAUDE_LOG_S3_BUCKET)")
 	fs.Parse(args)
 
 	log := slog.New(slog.NewTextHandler(os.Stderr, nil))
@@ -92,9 +95,18 @@ func serve(args []string) error {
 	}
 	defer x.Close()
 
+	arc := archive.All{archive.Dir{Path: filepath.Join(*data, "archive")}}
+	if *bucket != "" {
+		// リージョンは EC2 のインスタンスメタデータから取る (環境変数 AWS_REGION があればそちら)
+		cfg, err := config.LoadDefaultConfig(context.Background(), config.WithEC2IMDSRegion())
+		if err != nil {
+			return fmt.Errorf("AWS の設定を読めない: %w", err)
+		}
+		arc = append(arc, archive.S3{Client: s3.NewFromConfig(cfg), Bucket: *bucket})
+	}
 	s := &server.Server{
 		Index:   x,
-		Archive: archive.Dir{Path: filepath.Join(*data, "archive")},
+		Archive: arc,
 		MCP:     mcpserver.Handler(mcpserver.New(x)),
 		Log:     log,
 		Allow:   prefixes,
@@ -109,7 +121,7 @@ func serve(args []string) error {
 		defer cancel()
 		srv.Shutdown(shutdown)
 	}()
-	log.Info("待ち受け開始", "addr", *addr, "data", *data, "allow", *allow)
+	log.Info("待ち受け開始", "addr", *addr, "data", *data, "allow", *allow, "s3", *bucket != "")
 	if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}

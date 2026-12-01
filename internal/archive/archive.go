@@ -1,7 +1,7 @@
 // Package archive は会話記録の原本 (JSONL) を保存する。
 //
 // 索引 (SQLite) が壊れても、原本から作り直せるようにするため。
-// PC で動かすときはディレクトリに、AWS では S3 に置く (S3 版は EC2 に載せるときに足す)。
+// ディレクトリ (Dir) と S3 (S3) の置き場があり、All で両方に置ける。
 package archive
 
 import (

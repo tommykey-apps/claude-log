@@ -5,6 +5,8 @@ After=tailscaled.service network-online.target
 Wants=network-online.target tailscaled.service
 
 [Service]
+# 原本を置く S3 バケットの名前 (CLAUDE_LOG_S3_BUCKET=...)。アカウント番号を含むのでリポジトリに置かず、EC2 の上にだけ置く
+EnvironmentFile=-/etc/claude-log.env
 # tailnet のアドレス (tailscale0) だけで待ち受け、tailnet の外からの接続元は拒む
 ExecStart=/usr/local/bin/claude-log serve -iface tailscale0 -port 80 -data /var/lib/claude-log -allow 100.64.0.0/10
 # tailscale0 にアドレスが付く前に起動すると失敗するので、付くまで5秒ごとにやり直す

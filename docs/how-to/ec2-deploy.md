@@ -97,6 +97,8 @@ Create document。
 
 ここから先は Claude が行う。
 
+0. EC2 に `/etc/claude-log.env` を置き、`CLAUDE_LOG_S3_BUCKET=<バケット名>` と書く。原本を S3 にも置くようになる (バケット名はアカウント番号を含むため、リポジトリに置かない)
+
 1. 作ったロールの ARN を GitHub のリポジトリのシークレット `AWS_DEPLOY_ROLE_ARN` に入れる (アカウント番号を公開しないためシークレットにする)
 2. `v0.1.0` のタグを push する
 3. PC で `claude-log import -server http://claude-log` を実行し、過去の記録を入れる
