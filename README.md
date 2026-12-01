@@ -16,7 +16,7 @@ Claude Code の会話記録を保存して検索するアプリ。自分の Tail
 
 ## 基盤の作り方
 
-[docs/how-to/aws-console-setup.md](docs/how-to/aws-console-setup.md)
+[docs/how-to/aws-console-setup.md](docs/how-to/aws-console-setup.md) (ネットワーク・保存先・権限)
 
 ## EC2 へのデプロイ
 
