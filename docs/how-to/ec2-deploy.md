@@ -74,7 +74,7 @@ Tailscale の管理画面 (`Machines`) で `claude-log` の `…` → `Disable k
 | `Provider URL` | `https://token.actions.githubusercontent.com` | GitHub の発行元 |
 | `Audience` | `sts.amazonaws.com` | `configure-aws-credentials` が要求する値 |
 
-1つのアカウントに同じ発行元は1つしか登録できない。2026-12-01 の時点で resource-planner 用のものが既にあり、それを共用している。
+1つのアカウントに同じ発行元は1つしか登録できない。アカウント内で GitHub Actions を使う全アプリが共用し、管理は tommykey-apps/infra-global の Terraform が持つ。既にあればこの手順は飛ばす。
 
 ## 4. デプロイ用のロールを作る
 
