@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "2.2",
+  "description": "claude-log を指定したリリースに入れ替えて再起動する。GitHub Actions はこのドキュメントだけを実行できる",
+  "parameters": {
+    "version": {
+      "type": "String",
+      "description": "GitHub のリリースのタグ (例 v0.1.0)",
+      "allowedPattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+    }
+  },
+  "mainSteps": [
+    {
+      "action": "aws:runShellScript",
+      "name": "deploy",
+      "inputs": {
+        "timeoutSeconds": "300",
+        "runCommand": [
+          "set -euo pipefail",
+          "base=https://github.com/tommykey-apps/claude-log/releases/download/{{ version }}",
+          "tmp=$(mktemp -d)",
+          "cd \"$tmp\"",
+          "curl -fsSL -O \"$base/claude-log-linux-arm64\" -O \"$base/claude-log.service\" -O \"$base/SHA256SUMS\"",
+          "sha256sum -c SHA256SUMS",
+          "install -m 0755 claude-log-linux-arm64 /usr/local/bin/claude-log",
+          "install -m 0644 claude-log.service /etc/systemd/system/claude-log.service",
+          "systemctl daemon-reload",
+          "systemctl enable claude-log",
+          "systemctl restart claude-log",
+          "sleep 5",
+          "systemctl is-active claude-log",
+          "/usr/local/bin/claude-log version",
+          "rm -rf \"$tmp\""
+        ]
+      }
+    }
+  ]
+}

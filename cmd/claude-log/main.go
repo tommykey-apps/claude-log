@@ -1,6 +1,7 @@
 // claude-log は Claude Code の会話記録を保存して検索する。
 //
 //	claude-log serve  -addr 127.0.0.1:8080 -data ./data [-allow 100.64.0.0/10,127.0.0.0/8]
+//	claude-log serve  -iface tailscale0 -port 80 -data /var/lib/claude-log -allow 100.64.0.0/10
 //	claude-log import -server http://127.0.0.1:8080 [-dir ~/.claude/projects]
 //	claude-log push   -server http://127.0.0.1:8080   (Claude Code の SessionEnd フックから呼ぶ)
 package main
@@ -14,6 +15,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"net"
 	"net/http"
 	"net/netip"
 	"os"
@@ -29,6 +31,9 @@ import (
 	"github.com/tommykey-apps/claude-log/internal/server"
 )
 
+// version はビルド時に -ldflags "-X main.version=..." で入れる
+var version = "dev"
+
 func main() {
 	if len(os.Args) < 2 {
 		usage()
@@ -41,6 +46,8 @@ func main() {
 		err = importAll(os.Args[2:])
 	case "push":
 		err = push(os.Args[2:])
+	case "version":
+		fmt.Println(version)
 	default:
 		usage()
 	}
@@ -51,13 +58,15 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "使い方: claude-log serve|import|push [オプション]  (各コマンドに -h で詳細)")
+	fmt.Fprintln(os.Stderr, "使い方: claude-log serve|import|push|version [オプション]  (各コマンドに -h で詳細)")
 	os.Exit(2)
 }
 
 func serve(args []string) error {
 	fs := flag.NewFlagSet("serve", flag.ExitOnError)
-	addr := fs.String("addr", "127.0.0.1:8080", "待ち受けるアドレス。EC2 では tailscale0 のアドレスを指定する")
+	addr := fs.String("addr", "127.0.0.1:8080", "待ち受けるアドレス")
+	iface := fs.String("iface", "", "指定すると、このネットワークインターフェースの IPv4 アドレスで待ち受ける (-addr より優先)")
+	port := fs.String("port", "8080", "-iface を使うときのポート")
 	data := fs.String("data", "data", "索引と原本を置くディレクトリ")
 	allow := fs.String("allow", "", "受け付ける接続元 (CIDR をカンマ区切り)。空なら制限しない")
 	fs.Parse(args)
@@ -66,6 +75,13 @@ func serve(args []string) error {
 	prefixes, err := parsePrefixes(*allow)
 	if err != nil {
 		return err
+	}
+	if *iface != "" {
+		ip, err := ifaceIPv4(*iface)
+		if err != nil {
+			return err
+		}
+		*addr = net.JoinHostPort(ip, *port)
 	}
 	if err := os.MkdirAll(*data, 0o700); err != nil {
 		return err
@@ -98,6 +114,25 @@ func serve(args []string) error {
 		return err
 	}
 	return nil
+}
+
+// ifaceIPv4 はネットワークインターフェースの IPv4 アドレスを返す。
+// tailscale0 はログイン前だとアドレスがないので、その場合はエラーにして systemd に再起動させる。
+func ifaceIPv4(name string) (string, error) {
+	ifi, err := net.InterfaceByName(name)
+	if err != nil {
+		return "", fmt.Errorf("インターフェース %s がない: %w", name, err)
+	}
+	addrs, err := ifi.Addrs()
+	if err != nil {
+		return "", err
+	}
+	for _, a := range addrs {
+		if n, ok := a.(*net.IPNet); ok && n.IP.To4() != nil {
+			return n.IP.String(), nil
+		}
+	}
+	return "", fmt.Errorf("インターフェース %s に IPv4 アドレスがない", name)
 }
 
 func parsePrefixes(s string) ([]netip.Prefix, error) {

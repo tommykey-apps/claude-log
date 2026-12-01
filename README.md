@@ -16,3 +16,7 @@ Claude Code の会話記録を保存して検索するアプリ。自分の Tail
 ## 基盤の作り方
 
 [docs/how-to/aws-console-setup.md](docs/how-to/aws-console-setup.md)
+
+## EC2 へのデプロイ
+
+[docs/how-to/ec2-deploy.md](docs/how-to/ec2-deploy.md)。`v1.2.3` の形のタグを push すると GitHub Actions がデプロイする。

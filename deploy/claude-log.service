@@ -1,0 +1,24 @@
+# claude-log を EC2 で動かす systemd の設定。デプロイのたびに SSM ドキュメント claude-log-deploy (deploy/ssm-document.json) が入れ替える。
+[Unit]
+Description=claude-log (Claude Code の会話記録の検索)
+After=tailscaled.service network-online.target
+Wants=network-online.target tailscaled.service
+
+[Service]
+# tailnet のアドレス (tailscale0) だけで待ち受け、tailnet の外からの接続元は拒む
+ExecStart=/usr/local/bin/claude-log serve -iface tailscale0 -port 80 -data /var/lib/claude-log -allow 100.64.0.0/10
+# tailscale0 にアドレスが付く前に起動すると失敗するので、付くまで5秒ごとにやり直す
+Restart=always
+RestartSec=5
+DynamicUser=yes
+StateDirectory=claude-log
+# 80 番で待ち受けるための権限だけを渡す (root では動かさない)
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

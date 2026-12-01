@@ -1,0 +1,57 @@
+# v1.2.3 の形のタグを push すると、リリースを作って EC2 に入れる。
+name: deploy
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions: {}
+concurrency: deploy
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # リリースを作る
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - name: build
+        run: |
+          mkdir dist
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath \
+            -ldflags "-s -w -X main.version=${GITHUB_REF_NAME}" -o dist/claude-log-linux-arm64 ./cmd/claude-log
+          cp deploy/claude-log.service dist/
+          cd dist && sha256sum claude-log-linux-arm64 claude-log.service > SHA256SUMS
+      - name: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes --verify-tag
+
+  deploy:
+    needs: release
+    runs-on: ubuntu-24.04
+    permissions:
+      id-token: write # AWS へ OIDC で入る
+    steps:
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ap-northeast-3
+      - name: run claude-log-deploy
+        run: |
+          id=$(aws ssm send-command --document-name claude-log-deploy \
+            --targets Key=tag:Name,Values=claude-log \
+            --parameters version="$GITHUB_REF_NAME" \
+            --query Command.CommandId --output text)
+          echo "command: $id"
+          for i in $(seq 60); do
+            sleep 5
+            status=$(aws ssm list-commands --command-id "$id" --query 'Commands[0].Status' --output text)
+            case "$status" in Pending|InProgress) continue ;; esac
+            break
+          done
+          aws ssm list-command-invocations --command-id "$id" --details \
+            --query 'CommandInvocations[].CommandPlugins[].Output' --output text
+          echo "status: $status"
+          test "$status" = Success
