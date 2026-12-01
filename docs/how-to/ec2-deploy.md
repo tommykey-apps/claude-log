@@ -44,7 +44,7 @@ EC2 → Instances → Launch instances。
 
 ## 2. EC2 に Tailscale を入れる
 
-EC2 → Instances → claude-log を選ぶ → Connect → Session Manager → Connect (この画面の表記は未確認)。開いた端末で:
+EC2 → Instances → claude-log を選ぶ → Connect → In web browser → Choose how to connect で SSM Session Manager を選ぶ → Connect。最初に選ばれている EC2 Instance Connect は SSH (22 番) を使うので、受信ルール 0 件のこの構成ではつながらない。起動から数分は SSM Agent が登録されておらず、つながらないことがある。開いた端末で:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/tommykey-apps/claude-log/main/deploy/setup.sh | sudo bash
