@@ -257,6 +257,13 @@ func (x *Index) Get(ctx context.Context, id string) (*transcript.Session, error)
 	return &s, rows.Err()
 }
 
+// Count は索引にある会話の数を返す。
+func (x *Index) Count(ctx context.Context) (int, error) {
+	var n int
+	err := x.db.QueryRowContext(ctx, `SELECT count(*) FROM sessions`).Scan(&n)
+	return n, err
+}
+
 // Projects は索引にあるプロジェクトを名前順に返す。
 func (x *Index) Projects(ctx context.Context) ([]string, error) {
 	rows, err := x.db.QueryContext(ctx, `SELECT DISTINCT project FROM sessions ORDER BY project`)

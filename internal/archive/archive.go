@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strings"
 )
 
 // Archive は原本の置き場。
@@ -44,4 +45,29 @@ func (d Dir) Put(_ context.Context, sessionID string, data []byte) error {
 		return err
 	}
 	return os.Rename(tmp.Name(), filepath.Join(d.Path, sessionID+".jsonl"))
+}
+
+// Source は原本を読み出せる置き場。索引を作り直すときに使う。
+type Source interface {
+	List(ctx context.Context) ([]string, error)
+	Get(ctx context.Context, sessionID string) ([]byte, error)
+}
+
+func (d Dir) List(_ context.Context) ([]string, error) {
+	files, err := filepath.Glob(filepath.Join(d.Path, "*.jsonl"))
+	if err != nil {
+		return nil, err
+	}
+	var ids []string
+	for _, f := range files {
+		ids = append(ids, strings.TrimSuffix(filepath.Base(f), ".jsonl"))
+	}
+	return ids, nil
+}
+
+func (d Dir) Get(_ context.Context, sessionID string) ([]byte, error) {
+	if !validID.MatchString(sessionID) {
+		return nil, fmt.Errorf("archive: 会話 ID %q はファイル名に使えない", sessionID)
+	}
+	return os.ReadFile(filepath.Join(d.Path, sessionID+".jsonl"))
 }

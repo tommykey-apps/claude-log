@@ -30,6 +30,7 @@ import (
 	"github.com/tommykey-apps/claude-log/internal/archive"
 	"github.com/tommykey-apps/claude-log/internal/index"
 	"github.com/tommykey-apps/claude-log/internal/mcpserver"
+	"github.com/tommykey-apps/claude-log/internal/restore"
 	"github.com/tommykey-apps/claude-log/internal/server"
 )
 
@@ -95,14 +96,23 @@ func serve(args []string) error {
 	}
 	defer x.Close()
 
-	arc := archive.All{archive.Dir{Path: filepath.Join(*data, "archive")}}
+	local := archive.Dir{Path: filepath.Join(*data, "archive")}
+	arc := archive.All{local}
+	var src archive.Source = local
+	var copyTo archive.Archive
 	if *bucket != "" {
 		// リージョンは EC2 のインスタンスメタデータから取る (環境変数 AWS_REGION があればそちら)
 		cfg, err := config.LoadDefaultConfig(context.Background(), config.WithEC2IMDSRegion())
 		if err != nil {
 			return fmt.Errorf("AWS の設定を読めない: %w", err)
 		}
-		arc = append(arc, archive.S3{Client: s3.NewFromConfig(cfg), Bucket: *bucket})
+		remote := archive.S3{Client: s3.NewFromConfig(cfg), Bucket: *bucket}
+		arc = append(arc, remote)
+		// ディスクごと失ったときは S3 から索引と手元の原本を作り直す
+		src, copyTo = remote, local
+	}
+	if err := restore.IfEmpty(context.Background(), x, src, copyTo, log); err != nil {
+		return err
 	}
 	s := &server.Server{
 		Index:   x,
@@ -206,6 +216,10 @@ func push(args []string) error {
 	}
 	if in.TranscriptPath == "" {
 		return errors.New("フックの入力に transcript_path がない")
+	}
+	// claude -p などの記録を残さない実行でもフックは呼ばれる。その場合は送るものがない
+	if _, err := os.Stat(in.TranscriptPath); errors.Is(err, os.ErrNotExist) {
+		return nil
 	}
 	_, err := send(*srv, in.TranscriptPath)
 	return err

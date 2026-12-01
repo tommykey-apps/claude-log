@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"io"
+	"strings"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
@@ -22,7 +24,7 @@ func (a S3) Put(ctx context.Context, sessionID string, data []byte) error {
 	}
 	_, err := a.Client.PutObject(ctx, &s3.PutObjectInput{
 		Bucket:      aws.String(a.Bucket),
-		Key:         aws.String("sessions/" + sessionID + ".jsonl"),
+		Key:         aws.String(s3Prefix + sessionID + ".jsonl"),
 		Body:        bytes.NewReader(data),
 		ContentType: aws.String("application/x-ndjson"),
 	})
@@ -42,4 +44,33 @@ func (all All) Put(ctx context.Context, sessionID string, data []byte) error {
 		}
 	}
 	return nil
+}
+
+const s3Prefix = "sessions/"
+
+func (a S3) List(ctx context.Context) ([]string, error) {
+	var ids []string
+	p := s3.NewListObjectsV2Paginator(a.Client, &s3.ListObjectsV2Input{Bucket: aws.String(a.Bucket), Prefix: aws.String(s3Prefix)})
+	for p.HasMorePages() {
+		page, err := p.NextPage(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("archive: S3 の一覧に失敗: %w", err)
+		}
+		for _, o := range page.Contents {
+			k := strings.TrimPrefix(aws.ToString(o.Key), s3Prefix)
+			if id, ok := strings.CutSuffix(k, ".jsonl"); ok && validID.MatchString(id) {
+				ids = append(ids, id)
+			}
+		}
+	}
+	return ids, nil
+}
+
+func (a S3) Get(ctx context.Context, sessionID string) ([]byte, error) {
+	out, err := a.Client.GetObject(ctx, &s3.GetObjectInput{Bucket: aws.String(a.Bucket), Key: aws.String(s3Prefix + sessionID + ".jsonl")})
+	if err != nil {
+		return nil, fmt.Errorf("archive: S3 からの取得に失敗: %w", err)
+	}
+	defer out.Body.Close()
+	return io.ReadAll(out.Body)
 }
