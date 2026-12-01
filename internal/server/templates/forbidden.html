@@ -1,0 +1,7 @@
+{{define "forbidden.html"}}{{template "head" "開けません"}}
+<h1>この端末からは開けません</h1>
+<div class="notice error" role="alert">
+  <p>権限なし: claude-log は、許可した接続元 (自分の Tailscale 端末) からだけ開けます。</p>
+  <p>Tailscale のアプリで接続を有効にしてから、もう一度開いてください。</p>
+</div>
+{{template "foot"}}{{end}}

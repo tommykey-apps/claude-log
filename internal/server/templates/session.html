@@ -1,0 +1,24 @@
+{{define "session.html"}}{{if .Error}}{{template "head" "会話"}}
+<p class="back"><a href="/">一覧に戻る</a></p>
+<div class="notice error" role="alert">{{.Error}}</div>
+{{else}}{{with .S}}{{template "head" (or .Title "会話")}}
+<p class="back"><a href="/" onclick="if (history.length > 1) { history.back(); return false; }">一覧に戻る</a></p>
+<h1>{{if .Title}}{{.Title}}{{else}}(題名なし){{end}}</h1>
+<dl class="meta">
+  <div><dt>プロジェクト</dt><dd class="path">{{.Project}}</dd></div>
+  <div><dt>期間</dt><dd>{{when .Started}} 〜 {{when .Ended}}</dd></div>
+  <div><dt>会話 ID</dt><dd class="path">{{.ID}}</dd></div>
+</dl>
+{{if .Messages}}
+<ol class="messages">
+  {{range .Messages}}
+  <li class="message {{.Role}}">
+    <p class="who">{{role .Role}} <time>{{when .Time}}</time></p>
+    <div class="body">{{.Text}}</div>
+  </li>
+  {{end}}
+</ol>
+{{else}}
+<p class="empty">この会話には文章の発言がありません (ツールの実行だけの会話です)。</p>
+{{end}}
+{{end}}{{end}}{{template "foot"}}{{end}}

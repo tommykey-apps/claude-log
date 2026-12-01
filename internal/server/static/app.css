@@ -1,0 +1,123 @@
+/* 色・書体・文字の大きさ・行間・角丸は tokens.css (@digital-go-jp/design-tokens 2.1.0) だけを使う。
+   トークン集に余白の値がないため、デジタル庁デザインシステムの 8 の倍数の規則に合わせて rem で定める。 */
+:root {
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --border-1: 1px;
+  --border-2: 0.125rem;
+  --content-max: 80rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-175);
+  color: var(--color-neutral-solid-gray-900);
+  background: var(--color-neutral-white);
+}
+
+a { color: var(--color-key-900); }
+a:hover { color: var(--color-key-1000); }
+:focus-visible { outline: var(--border-2) solid var(--color-key-600); outline-offset: var(--border-2); }
+
+header.site {
+  display: flex;
+  gap: var(--space-16);
+  align-items: baseline;
+  padding: var(--space-16) var(--space-24);
+  border-bottom: var(--border-1) solid var(--color-neutral-solid-gray-100);
+}
+.site-name { font-weight: var(--font-weight-700); text-decoration: none; color: var(--color-neutral-solid-gray-900); }
+
+main { max-width: var(--content-max); margin: 0 auto; padding: var(--space-24); }
+
+h1 { font-size: var(--font-size-24); line-height: var(--line-height-150); margin: 0 0 var(--space-16); }
+
+/* 検索の入力 */
+form.search { display: flex; flex-wrap: wrap; gap: var(--space-16); align-items: flex-end; margin-bottom: var(--space-24); }
+.field { display: flex; flex-direction: column; gap: var(--space-4); }
+.field.grow { flex: 1 1 20rem; }
+.field.project { flex: 0 1 20rem; }
+.field.project select { width: 100%; }
+form.search .hint { flex-basis: 100%; margin-top: calc(-1 * var(--space-8)); }
+.field label { font-weight: var(--font-weight-700); font-size: var(--font-size-16); }
+.hint { margin: 0; color: var(--color-neutral-solid-gray-600); font-size: var(--font-size-14); }
+input, select {
+  font: inherit;
+  padding: var(--space-8) var(--space-16);
+  border: var(--border-1) solid var(--color-neutral-solid-gray-600);
+  border-radius: var(--border-radius-8);
+  background: var(--color-neutral-white);
+  color: var(--color-neutral-solid-gray-900);
+}
+input::placeholder { color: var(--color-neutral-solid-gray-400); }
+.actions { display: flex; gap: var(--space-16); align-items: center; }
+button.primary {
+  font: inherit;
+  font-weight: var(--font-weight-700);
+  padding: var(--space-8) var(--space-24);
+  border: none;
+  border-radius: var(--border-radius-8);
+  background: var(--color-key-600);
+  color: var(--color-neutral-white);
+  cursor: pointer;
+}
+button.primary:hover { background: var(--color-key-900); }
+a.secondary { font-size: var(--font-size-16); }
+
+/* 状態 */
+.loading, .count { color: var(--color-neutral-solid-gray-600); margin: 0 0 var(--space-8); }
+.empty { margin: var(--space-24) 0; }
+.notice.error {
+  padding: var(--space-16);
+  border: var(--border-1) solid var(--color-semantic-error-1);
+  border-radius: var(--border-radius-4);
+  color: var(--color-semantic-error-2);
+}
+.notice.error p { margin: 0; }
+.notice.error p + p { margin-top: var(--space-8); }
+
+/* 一覧 */
+.table-wrap { overflow-x: auto; }
+table.results { width: 100%; border-collapse: collapse; }
+.results th, .results td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-8) var(--space-16) var(--space-8) 0;
+  border-bottom: var(--border-1) solid var(--color-neutral-solid-gray-100);
+}
+.results th { font-weight: var(--font-weight-700); white-space: nowrap; }
+.results th a { color: inherit; }
+.num { text-align: right; white-space: nowrap; }
+.results th.num { text-align: right; }
+.nowrap { white-space: nowrap; }
+.path { font-family: var(--font-family-mono); font-size: var(--font-size-14); color: var(--color-neutral-solid-gray-600); word-break: break-all; }
+.snippet { font-size: var(--font-size-14); color: var(--color-neutral-solid-gray-600); min-width: 20rem; }
+mark { background: var(--color-primitive-yellow-200); color: var(--color-neutral-solid-gray-900); }
+
+.pager { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-24); }
+.pager a, .pager span { padding: var(--space-4) var(--space-8); }
+.pager span[aria-current] { font-weight: var(--font-weight-700); border-bottom: var(--border-2) solid var(--color-key-600); }
+
+/* 会話の全文 */
+.back { margin: 0 0 var(--space-16); }
+dl.meta { display: grid; gap: var(--space-4); margin: 0 0 var(--space-32); }
+dl.meta div { display: flex; gap: var(--space-16); }
+dl.meta dt { min-width: 7rem; color: var(--color-neutral-solid-gray-600); }
+dl.meta dd { margin: 0; }
+ol.messages { list-style: none; margin: 0; padding: 0; }
+.message { padding: var(--space-16) 0; border-top: var(--border-1) solid var(--color-neutral-solid-gray-100); }
+.message .who { margin: 0 0 var(--space-8); font-weight: var(--font-weight-700); }
+.message .who time { font-weight: var(--font-weight-400); color: var(--color-neutral-solid-gray-600); font-size: var(--font-size-14); margin-left: var(--space-8); }
+.message.assistant .who { color: var(--color-key-900); }
+.message .body { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 40rem) {
+  main { padding: var(--space-16); }
+}

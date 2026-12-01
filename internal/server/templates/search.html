@@ -1,0 +1,80 @@
+{{define "search.html"}}{{template "head" ""}}
+
+<form class="search" method="get" action="/" data-loading-form>
+  <div class="field grow">
+    <label for="q">語句</label>
+    <input id="q" name="q" type="search" value="{{.Q}}" placeholder="例: セキュリティグループ" autocomplete="off" aria-describedby="q-hint">
+  </div>
+  <div class="field project">
+    <label for="project">プロジェクト</label>
+    <select id="project" name="project">
+      <option value="">すべて</option>
+      {{range .Projects}}<option value="{{.}}"{{if eq . $.Project}} selected{{end}}>{{.}}</option>{{end}}
+    </select>
+  </div>
+  <div class="field">
+    <label for="order">並び順</label>
+    <select id="order" name="order">
+      <option value="">新しい順</option>
+      <option value="oldest"{{if .Oldest}} selected{{end}}>古い順</option>
+    </select>
+  </div>
+  <div class="actions">
+    <button class="primary" type="submit">検索</button>
+    {{if or .Q .Project}}<a class="secondary" href="/">条件を消す</a>{{end}}
+  </div>
+  <p class="hint" id="q-hint">3文字以上は全文検索、2文字以下は部分一致で探します。</p>
+</form>
+
+<p class="loading" role="status" hidden data-loading>検索中…</p>
+
+{{if .Error}}
+  <div class="notice error" role="alert">{{.Error}}</div>
+{{else if eq .Result.Total 0}}
+  {{if or .Q .Project}}
+  <p class="empty">一致する会話はありません。語句を短くするか、プロジェクトの絞り込みを外してください。</p>
+  {{else}}
+  <p class="empty">会話がまだ取り込まれていません。PC で <code>claude-log import</code> を実行してください。</p>
+  {{end}}
+{{else}}
+  <p class="count">{{.Result.Total}} 件中 {{.From}}〜{{.To}} 件</p>
+  <div class="table-wrap">
+  <table class="results">
+    <thead>
+      <tr>
+        <th scope="col" aria-sort="{{if .Oldest}}ascending{{else}}descending{{end}}">
+          <a href="{{.SortLink}}">開始日時 <span aria-hidden="true">{{if .Oldest}}↑{{else}}↓{{end}}</span></a>
+        </th>
+        <th scope="col">題名</th>
+        <th scope="col">プロジェクト</th>
+        <th scope="col" class="num">{{if .Q}}一致{{else}}発言{{end}}</th>
+        {{if .Q}}<th scope="col">一致した箇所</th>{{end}}
+      </tr>
+    </thead>
+    <tbody>
+    {{range .Result.Hits}}
+      <tr>
+        <td class="nowrap">{{when .Started}}</td>
+        <td><a href="/sessions/{{.ID}}">{{if .Title}}{{.Title}}{{else}}(題名なし){{end}}</a></td>
+        <td class="path">{{.Project}}</td>
+        <td class="num">{{if $.Q}}{{.Matches}}{{else}}{{.MessageCount}}{{end}}</td>
+        {{if $.Q}}<td class="snippet">{{.Snippet.Before}}<mark>{{.Snippet.Match}}</mark>{{.Snippet.After}}</td>{{end}}
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+  </div>
+  {{if gt .Pages 1}}
+  <nav class="pager" aria-label="ページ">
+    {{range .PageLinks}}{{if .Current}}<span aria-current="page">{{.N}}</span>{{else}}<a href="{{.URL}}">{{.N}}</a>{{end}}{{end}}
+  </nav>
+  {{end}}
+{{end}}
+
+<script>
+  // 送信してから結果が出るまで「検索中…」を出す
+  document.querySelector("[data-loading-form]").addEventListener("submit", () => {
+    document.querySelector("[data-loading]").hidden = false;
+  });
+</script>
+{{template "foot"}}{{end}}
