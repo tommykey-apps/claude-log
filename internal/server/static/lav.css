@@ -1,0 +1,907 @@
+/* https://github.com/lav-dd/lav-css/tree/de161f42fb21429c3ce211d637b9916a3bcda803
+   src/tokens.css + src/components/button.css + src/components/input-text.css + src/components/select.css */
+/*
+ * lav-css: デザイントークン
+ *
+ * --color-* / --font-* / --line-height-* / --border-radius-* / --elevation-* は
+ * デジタル庁デザインシステム（DADS）と同じ名前。値を変えたのは次の4つ。
+ *   --color-key-*                 青 → lavの紫
+ *   --color-neutral-solid-gray-*  明るさはDADSのまま、紫みを足した灰色
+ *   --font-family-*               明朝のShippori Mincho（-sans はDADSに合わせた名前）
+ *   --elevation-*                 弱めの影
+ * --lav-* はlav独自。部品からは、ライトとダークで切り替わるこちらを使う。
+ *
+ * DADS由来の部分のライセンスは THIRD_PARTY_LICENSES.md を参照。
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- 主役の紫。ボタンとリンクの基準は900 ---- */
+  --color-key-50: #faf8ff;
+  --color-key-100: #f4f0ff;
+  --color-key-200: #eae1ff;
+  --color-key-300: #dbcdff;
+  --color-key-400: #c6b1fc;
+  --color-key-500: #b093f7;
+  --color-key-600: #9a75f1;
+  --color-key-700: #8860ea;
+  --color-key-800: #7a4fe3;
+  --color-key-900: #6d3fd9;
+  --color-key-1000: #5b32b8;
+  --color-key-1100: #4c299e;
+  --color-key-1200: #3d2085;
+
+  /* ---- 灰色 ---- */
+  --color-neutral-white: #ffffff;
+  --color-neutral-black: #000000;
+  --color-neutral-solid-gray-50: #f3f2f7;
+  --color-neutral-solid-gray-100: #e7e5ef;
+  --color-neutral-solid-gray-200: #cecada;
+  --color-neutral-solid-gray-300: #b4b1c4;
+  --color-neutral-solid-gray-400: #9b97ac;
+  --color-neutral-solid-gray-420: #9692a7;
+  --color-neutral-solid-gray-500: #817d93;
+  --color-neutral-solid-gray-536: #78748a;
+  --color-neutral-solid-gray-600: #686479;
+  --color-neutral-solid-gray-700: #4f4b5e;
+  --color-neutral-solid-gray-800: #353141;
+  --color-neutral-solid-gray-900: #1b1925;
+  --color-neutral-opacity-gray-50: rgba(0, 0, 0, 0.05);
+  --color-neutral-opacity-gray-100: rgba(0, 0, 0, 0.1);
+  --color-neutral-opacity-gray-200: rgba(0, 0, 0, 0.2);
+  --color-neutral-opacity-gray-300: rgba(0, 0, 0, 0.3);
+  --color-neutral-opacity-gray-400: rgba(0, 0, 0, 0.4);
+  --color-neutral-opacity-gray-420: rgba(0, 0, 0, 0.42);
+  --color-neutral-opacity-gray-500: rgba(0, 0, 0, 0.5);
+  --color-neutral-opacity-gray-536: rgba(0, 0, 0, 0.536);
+  --color-neutral-opacity-gray-600: rgba(0, 0, 0, 0.6);
+  --color-neutral-opacity-gray-700: rgba(0, 0, 0, 0.7);
+  --color-neutral-opacity-gray-800: rgba(0, 0, 0, 0.8);
+  --color-neutral-opacity-gray-900: rgba(0, 0, 0, 0.9);
+
+  /* ---- 文字 ---- */
+  --font-family-sans:
+    "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono", monospace;
+  --font-weight-400: 400;
+  --font-weight-700: 700;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-17: 1.0625rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-22: 1.375rem;
+  --font-size-24: 1.5rem;
+  --font-size-26: 1.625rem;
+  --font-size-28: 1.75rem;
+  --font-size-32: 2rem;
+  --font-size-36: 2.25rem;
+  --font-size-45: 2.8125rem;
+  --font-size-48: 3rem;
+  --font-size-57: 3.5625rem;
+  --font-size-64: 4rem;
+  --line-height-100: 1;
+  --line-height-120: 1.2;
+  --line-height-130: 1.3;
+  --line-height-140: 1.4;
+  --line-height-150: 1.5;
+  --line-height-160: 1.6;
+  --line-height-170: 1.7;
+  --line-height-175: 1.75;
+  --line-height-180: 1.8;
+
+  /* ---- 角丸 ---- */
+  --border-radius-4: 0.25rem;
+  --border-radius-6: 0.375rem;
+  --border-radius-8: 0.5rem;
+  --border-radius-12: 0.75rem;
+  --border-radius-16: 1rem;
+  --border-radius-24: 1.5rem;
+  --border-radius-32: 2rem;
+  --border-radius-full: 624.9375rem;
+
+  /* ---- 影 ---- */
+  --elevation-1: 0 2px 8px 1px rgba(61, 32, 133, 0.06), 0 1px 5px 0 rgba(27, 25, 37, 0.14);
+  --elevation-2: 0 2px 12px 2px rgba(61, 32, 133, 0.06), 0 1px 6px 0 rgba(27, 25, 37, 0.14);
+  --elevation-3: 0 4px 16px 3px rgba(61, 32, 133, 0.06), 0 1px 6px 0 rgba(27, 25, 37, 0.14);
+  --elevation-4: 0 6px 20px 4px rgba(61, 32, 133, 0.06), 0 2px 6px 0 rgba(27, 25, 37, 0.14);
+  --elevation-5: 0 8px 24px 5px rgba(61, 32, 133, 0.06), 0 2px 10px 0 rgba(27, 25, 37, 0.14);
+  --elevation-6: 0 10px 30px 6px rgba(61, 32, 133, 0.06), 0 3px 12px 0 rgba(27, 25, 37, 0.14);
+  --elevation-7: 0 12px 36px 7px rgba(61, 32, 133, 0.06), 0 3px 14px 0 rgba(27, 25, 37, 0.14);
+  --elevation-8: 0 14px 40px 7px rgba(61, 32, 133, 0.06), 0 3px 16px 0 rgba(27, 25, 37, 0.14);
+
+  /* ---- 状態を表す色（DADSと同じ） ---- */
+  --color-semantic-success-1: var(--color-primitive-green-600);
+  --color-semantic-success-2: var(--color-primitive-green-800);
+  --color-semantic-error-1: var(--color-primitive-red-800);
+  --color-semantic-error-2: var(--color-primitive-red-900);
+  --color-semantic-warning-yellow-1: var(--color-primitive-yellow-700);
+  --color-semantic-warning-yellow-2: var(--color-primitive-yellow-900);
+  --color-semantic-warning-orange-1: var(--color-primitive-orange-600);
+  --color-semantic-warning-orange-2: var(--color-primitive-orange-800);
+
+  /* ---- そのほかの色（DADSと同じ） ---- */
+  --color-primitive-blue-50: #e8f1fe;
+  --color-primitive-blue-100: #d9e6ff;
+  --color-primitive-blue-200: #c5d7fb;
+  --color-primitive-blue-300: #9db7f9;
+  --color-primitive-blue-400: #7096f8;
+  --color-primitive-blue-500: #4979f5;
+  --color-primitive-blue-600: #3460fb;
+  --color-primitive-blue-700: #264af4;
+  --color-primitive-blue-800: #0031d8;
+  --color-primitive-blue-900: #0017c1;
+  --color-primitive-blue-1000: #00118f;
+  --color-primitive-blue-1100: #000071;
+  --color-primitive-blue-1200: #000060;
+  --color-primitive-light-blue-50: #f0f9ff;
+  --color-primitive-light-blue-100: #dcf0ff;
+  --color-primitive-light-blue-200: #c0e4ff;
+  --color-primitive-light-blue-300: #97d3ff;
+  --color-primitive-light-blue-400: #57b8ff;
+  --color-primitive-light-blue-500: #39abff;
+  --color-primitive-light-blue-600: #008bf2;
+  --color-primitive-light-blue-700: #0877d7;
+  --color-primitive-light-blue-800: #0066be;
+  --color-primitive-light-blue-900: #0055ad;
+  --color-primitive-light-blue-1000: #00428c;
+  --color-primitive-light-blue-1100: #00316a;
+  --color-primitive-light-blue-1200: #00234b;
+  --color-primitive-cyan-50: #e9f7f9;
+  --color-primitive-cyan-100: #c8f8ff;
+  --color-primitive-cyan-200: #99f2ff;
+  --color-primitive-cyan-300: #79e2f2;
+  --color-primitive-cyan-400: #2bc8e4;
+  --color-primitive-cyan-500: #01b7d6;
+  --color-primitive-cyan-600: #00a3bf;
+  --color-primitive-cyan-700: #008da6;
+  --color-primitive-cyan-800: #008299;
+  --color-primitive-cyan-900: #006f83;
+  --color-primitive-cyan-1000: #006173;
+  --color-primitive-cyan-1100: #004c59;
+  --color-primitive-cyan-1200: #003741;
+  --color-primitive-green-50: #e6f5ec;
+  --color-primitive-green-100: #c2e5d1;
+  --color-primitive-green-200: #9bd4b5;
+  --color-primitive-green-300: #71c598;
+  --color-primitive-green-400: #51b883;
+  --color-primitive-green-500: #2cac6e;
+  --color-primitive-green-600: #259d63;
+  --color-primitive-green-700: #1d8b56;
+  --color-primitive-green-800: #197a4b;
+  --color-primitive-green-900: #115a36;
+  --color-primitive-green-1000: #0c472a;
+  --color-primitive-green-1100: #08351f;
+  --color-primitive-green-1200: #032213;
+  --color-primitive-lime-50: #ebfad9;
+  --color-primitive-lime-100: #d0f5a2;
+  --color-primitive-lime-200: #c0f354;
+  --color-primitive-lime-300: #ade830;
+  --color-primitive-lime-400: #9ddd15;
+  --color-primitive-lime-500: #8cc80c;
+  --color-primitive-lime-600: #7eb40d;
+  --color-primitive-lime-700: #6fa104;
+  --color-primitive-lime-800: #618e00;
+  --color-primitive-lime-900: #507500;
+  --color-primitive-lime-1000: #3e5a00;
+  --color-primitive-lime-1100: #2c4100;
+  --color-primitive-lime-1200: #1e2d00;
+  --color-primitive-yellow-50: #fbf5e0;
+  --color-primitive-yellow-100: #fff0b3;
+  --color-primitive-yellow-200: #ffe380;
+  --color-primitive-yellow-300: #ffd43d;
+  --color-primitive-yellow-400: #ffc700;
+  --color-primitive-yellow-500: #ebb700;
+  --color-primitive-yellow-600: #d2a400;
+  --color-primitive-yellow-700: #b78f00;
+  --color-primitive-yellow-800: #a58000;
+  --color-primitive-yellow-900: #927200;
+  --color-primitive-yellow-1000: #806300;
+  --color-primitive-yellow-1100: #6e5600;
+  --color-primitive-yellow-1200: #604b00;
+  --color-primitive-orange-50: #ffeee2;
+  --color-primitive-orange-100: #ffdfca;
+  --color-primitive-orange-200: #ffc199;
+  --color-primitive-orange-300: #ffa66d;
+  --color-primitive-orange-400: #ff8d44;
+  --color-primitive-orange-500: #ff7628;
+  --color-primitive-orange-600: #fb5b01;
+  --color-primitive-orange-700: #e25100;
+  --color-primitive-orange-800: #c74700;
+  --color-primitive-orange-900: #ac3e00;
+  --color-primitive-orange-1000: #8b3200;
+  --color-primitive-orange-1100: #6d2700;
+  --color-primitive-orange-1200: #541e00;
+  --color-primitive-red-50: #fdeeee;
+  --color-primitive-red-100: #ffdada;
+  --color-primitive-red-200: #ffbbbb;
+  --color-primitive-red-300: #ff9696;
+  --color-primitive-red-400: #ff7171;
+  --color-primitive-red-500: #ff5454;
+  --color-primitive-red-600: #fe3939;
+  --color-primitive-red-700: #fa0000;
+  --color-primitive-red-800: #ec0000;
+  --color-primitive-red-900: #ce0000;
+  --color-primitive-red-1000: #a90000;
+  --color-primitive-red-1100: #850000;
+  --color-primitive-red-1200: #620000;
+  --color-primitive-magenta-50: #f3e5f4;
+  --color-primitive-magenta-100: #ffd0ff;
+  --color-primitive-magenta-200: #ffaeff;
+  --color-primitive-magenta-300: #ff8eff;
+  --color-primitive-magenta-400: #f661f6;
+  --color-primitive-magenta-500: #f137f1;
+  --color-primitive-magenta-600: #db00db;
+  --color-primitive-magenta-700: #c000c0;
+  --color-primitive-magenta-800: #aa00aa;
+  --color-primitive-magenta-900: #8b008b;
+  --color-primitive-magenta-1000: #6c006c;
+  --color-primitive-magenta-1100: #500050;
+  --color-primitive-magenta-1200: #3b003b;
+  --color-primitive-purple-50: #f1eafa;
+  --color-primitive-purple-100: #ecddff;
+  --color-primitive-purple-200: #ddc2ff;
+  --color-primitive-purple-300: #cda6ff;
+  --color-primitive-purple-400: #bb87ff;
+  --color-primitive-purple-500: #a565f8;
+  --color-primitive-purple-600: #8843e1;
+  --color-primitive-purple-700: #6f23d0;
+  --color-primitive-purple-800: #5c10be;
+  --color-primitive-purple-900: #5109ad;
+  --color-primitive-purple-1000: #41048e;
+  --color-primitive-purple-1100: #30016c;
+  --color-primitive-purple-1200: #21004b;
+
+  /* ==== lav独自。light-dark(ライト, ダーク) ==== */
+
+  /* 面と線 */
+  --lav-color-bg: light-dark(var(--color-neutral-white), #17122b);
+  --lav-color-bg-tint: light-dark(var(--color-key-100), #211a3b);
+  --lav-color-surface: light-dark(var(--color-neutral-white), #2a2249);
+  --lav-color-field: light-dark(var(--color-neutral-white), #1d1735);
+  --lav-color-soft: light-dark(var(--color-key-200), #3a2f63);
+  --lav-color-soft-active: light-dark(var(--color-key-300), #4b3c80);
+  --lav-color-border: light-dark(var(--color-neutral-solid-gray-100), #443a69);
+  --lav-color-border-control: light-dark(var(--color-neutral-solid-gray-500), #8c80b5);
+
+  /* 文字 */
+  --lav-color-text: light-dark(var(--color-neutral-solid-gray-800), #f1eeff);
+  --lav-color-text-muted: light-dark(var(--color-neutral-solid-gray-600), #b8aedb);
+  --lav-color-link: light-dark(var(--color-key-900), var(--color-key-400));
+  --lav-color-link-hover: light-dark(var(--color-key-1000), var(--color-key-300));
+  --lav-color-link-visited: light-dark(var(--color-primitive-magenta-900), #f0a6e4);
+
+  /* 主役のボタン */
+  --lav-color-primary: light-dark(var(--color-key-900), var(--color-key-800));
+  --lav-color-primary-hover: light-dark(var(--color-key-1000), var(--color-key-900));
+  --lav-color-primary-active: light-dark(var(--color-key-1200), var(--color-key-1000));
+  --lav-color-on-primary: var(--color-neutral-white);
+
+  /* 状態 */
+  --lav-color-focus: light-dark(var(--color-key-900), var(--color-key-400));
+  --lav-color-error: light-dark(var(--color-semantic-error-2), #ff9aa8);
+  --lav-color-success: light-dark(var(--color-primitive-green-900), #7fd6a8);
+  --lav-color-warning: light-dark(var(--color-primitive-yellow-1100), #f0c65a);
+  --lav-color-error-soft: light-dark(#ffeef0, #4b2140);
+  --lav-color-success-soft: light-dark(#e6f7ee, #1f3f48);
+  --lav-color-warning-soft: light-dark(#fff5d6, #46381f);
+  --lav-color-info-soft: light-dark(var(--color-key-200), #3a2f63);
+  --lav-color-disabled-bg: light-dark(var(--color-neutral-solid-gray-100), #30284f);
+  --lav-color-disabled-text: light-dark(var(--color-neutral-solid-gray-420), #8a80ab);
+
+  /* 角丸 */
+  --lav-radius-label: var(--border-radius-full);
+  --lav-radius-field: var(--border-radius-12);
+  --lav-radius-card: 1.25rem;
+  --lav-radius-tile: 0.875rem;
+  --lav-radius-button: var(--border-radius-full);
+
+  /* 影。紫がかった色で、浮いているときだけ濃くする */
+  --lav-shadow-rest:
+    0 0 0 1px light-dark(rgb(76 41 158 / 0.07), rgb(255 255 255 / 0.06)),
+    0 1px 2px light-dark(rgb(76 41 158 / 0.06), rgb(0 0 0 / 0.3));
+  --lav-shadow-lift:
+    0 0 0 1px light-dark(rgb(76 41 158 / 0.07), rgb(255 255 255 / 0.1)),
+    0 18px 32px -14px light-dark(rgb(76 41 158 / 0.32), rgb(0 0 0 / 0.7));
+  --lav-shadow-glow: 0 10px 22px -8px
+    light-dark(rgb(109 63 217 / 0.6), rgb(122 79 227 / 0.75));
+
+  /* Shippori Minchoの文字は行の中央より下がるので、ボタンなどでこの分だけ上げる */
+  --lav-font-shift: 0.05em;
+
+  /* 動き。--lav-motion を0にすると、位置と大きさの変化が止まる */
+  --lav-motion: 1;
+  --lav-duration-fast: 140ms;
+  --lav-duration-base: 260ms;
+  --lav-duration-slow: 620ms;
+  --lav-tap-hold: 0s;
+  --lav-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --lav-ease-in-out: cubic-bezier(0.45, 0, 0.15, 1);
+  --lav-ease-spring: linear(0, 0.044, 0.153, 0.297, 0.452, 0.602, 0.736, 0.848, 0.937, 1.001, 1.045, 1.071, 1.082, 1.083, 1.077, 1.066, 1.053, 1.041, 1.028, 1.018, 1.009, 1.003, 0.998, 0.995, 0.994, 0.993, 0.993, 0.994, 1);
+  --lav-ease-bounce: linear(0, 0.095, 0.321, 0.595, 0.852, 1.052, 1.177, 1.23, 1.224, 1.181, 1.119, 1.056, 1.003, 0.967, 0.949, 0.946, 0.953, 0.967, 0.982, 0.995, 1.005, 1.011, 1.013, 1.012, 1.009, 1.006, 1.002, 1, 1);
+
+  /* 余白 */
+  --lav-space-4: 0.25rem;
+  --lav-space-8: 0.5rem;
+  --lav-space-12: 0.75rem;
+  --lav-space-16: 1rem;
+  --lav-space-24: 1.5rem;
+  --lav-space-32: 2rem;
+  --lav-space-48: 3rem;
+  --lav-space-64: 4rem;
+}
+
+/* 指でタップする端末では、離してからこの時間だけ押した見た目を残す。理由は motion.css に書いた */
+@media (hover: none) {
+  :root {
+    --lav-tap-hold: 100ms;
+  }
+}
+
+/* 端末で「視差効果を減らす」などを選んでいる人には、動きを見せない */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --lav-motion: 0;
+    --lav-duration-fast: 1ms;
+    --lav-duration-base: 1ms;
+    --lav-duration-slow: 1ms;
+  }
+}
+
+/* 指定がなければ端末の設定に従う。html以外の要素にも付けられる */
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/*
+ * ボタン
+ * data-type: solid-fill / outline / text
+ * data-size: lg / md / sm / xs
+ */
+
+/* DADSと同じく、--button-* を上書きすると色を変えられる */
+.dads-button {
+  --button-color: var(--lav-color-primary);
+  --button-hover-color: var(--lav-color-primary-hover);
+  --button-active-color: var(--lav-color-primary-active);
+  --button-outline-hover-bg-color: var(--lav-color-soft);
+  --button-outline-active-bg-color: var(--lav-color-soft-active);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.375rem;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-140);
+  font-family: var(--font-family-sans);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--lav-duration-base) var(--lav-ease-out),
+    border-color var(--lav-duration-base) var(--lav-ease-out),
+    color var(--lav-duration-base) var(--lav-ease-out),
+    box-shadow var(--lav-duration-base) var(--lav-ease-out),
+    translate var(--lav-duration-slow) var(--lav-ease-spring),
+    scale var(--lav-duration-slow) var(--lav-ease-bounce);
+}
+
+.dads-button:where([data-type="outline"], [data-type="text"]) {
+  --button-color: var(--lav-color-link);
+  --button-hover-color: var(--lav-color-link-hover);
+  --button-active-color: var(--lav-color-link-hover);
+}
+
+.dads-button:focus-visible {
+  outline: 3px solid var(--lav-color-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+  animation: lav-focus var(--lav-duration-base) var(--lav-ease-out);
+}
+
+.dads-button[data-type="solid-fill"] {
+  background-color: var(--button-color);
+  color: var(--lav-color-on-primary);
+}
+
+.dads-button[data-type="outline"] {
+  border-color: color-mix(in srgb, var(--button-color) 35%, transparent);
+  background-color: var(--lav-color-surface);
+  color: var(--button-color);
+}
+
+.dads-button[data-type="text"] {
+  background-color: transparent;
+  color: var(--button-color);
+}
+
+/* 光の帯と、押したあとに広がる輪 */
+.dads-button:not(:disabled, [aria-disabled="true"])::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 0 0 calc(14px * var(--lav-motion)) transparent;
+  pointer-events: none;
+  content: "";
+  transition: box-shadow var(--lav-duration-slow) var(--lav-ease-out);
+}
+
+.dads-button[data-type="solid-fill"]:not(
+    :disabled,
+    [aria-disabled="true"]
+  )::before {
+  background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgb(255 255 255 / 0.28) 50%,
+      transparent 60%
+    )
+    no-repeat 160% 0 / 250% 100%;
+}
+
+@media (hover: hover) {
+  .dads-button:not(:disabled, [aria-disabled="true"]):hover {
+    translate: 0 calc(-2px * var(--lav-motion));
+  }
+
+  .dads-button[data-type="solid-fill"]:hover {
+    background-color: var(--button-hover-color);
+    box-shadow: 0 10px 20px -8px
+      color-mix(in srgb, var(--button-color) 70%, transparent);
+  }
+
+  .dads-button[data-type="solid-fill"]:not(
+      :disabled,
+      [aria-disabled="true"]
+    ):hover::before {
+    background-position: -60% 0;
+    transition:
+      box-shadow var(--lav-duration-slow) var(--lav-ease-out),
+      background-position calc(var(--lav-duration-slow) * 1.3) var(--lav-ease-out);
+  }
+
+  .dads-button:is([data-type="outline"], [data-type="text"]):hover {
+    border-color: transparent;
+    background-color: var(--button-outline-hover-bg-color);
+    color: var(--button-hover-color);
+  }
+
+  .dads-button:hover .dads-button__icon:last-child:not(:first-child) {
+    translate: calc(3px * var(--lav-motion)) 0;
+  }
+
+  .dads-button:hover .dads-button__icon:first-child {
+    scale: calc(1 + 0.15 * var(--lav-motion));
+    rotate: calc(-8deg * var(--lav-motion));
+  }
+}
+
+.dads-button:not(:disabled, [aria-disabled="true"]):active {
+  translate: 0 0;
+  scale: calc(1 - 0.06 * var(--lav-motion));
+  transition-duration: var(--lav-duration-fast);
+}
+
+.dads-button:not(:disabled, [aria-disabled="true"]):active::before {
+  box-shadow: 0 0 0 0
+    color-mix(in srgb, var(--button-color) 55%, transparent);
+  transition-duration: 0s;
+}
+
+.dads-button[data-type="solid-fill"]:active {
+  background-color: var(--button-active-color);
+  box-shadow: none;
+}
+
+.dads-button:is([data-type="outline"], [data-type="text"]):active {
+  background-color: var(--button-outline-active-bg-color);
+  color: var(--button-active-color);
+}
+
+.dads-button[data-type]:is(:disabled, [aria-disabled="true"]) {
+  border-color: transparent;
+  background-color: var(--lav-color-disabled-bg);
+  box-shadow: none;
+  color: var(--lav-color-disabled-text);
+  cursor: default;
+}
+
+.dads-button[data-type="text"]:is(:disabled, [aria-disabled="true"]) {
+  background-color: transparent;
+}
+
+@media (forced-colors: active) {
+  .dads-button[data-type]:is(:disabled, [aria-disabled="true"]) {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}
+
+/* 角丸は高さの半分まで。文字が2行になっても形が崩れない */
+.dads-button[data-size="lg"] {
+  min-height: 3.25rem;
+  border-radius: min(var(--lav-radius-button), 1.625rem);
+  padding: calc(0.625rem - var(--lav-font-shift)) 1.75rem calc(0.625rem + var(--lav-font-shift));
+  font-size: var(--font-size-17);
+}
+
+.dads-button[data-size="md"] {
+  min-height: 2.75rem;
+  border-radius: min(var(--lav-radius-button), 1.375rem);
+  padding: calc(0.5rem - var(--lav-font-shift)) 1.375rem calc(0.5rem + var(--lav-font-shift));
+}
+
+.dads-button[data-size="sm"] {
+  min-height: 2.25rem;
+  border-radius: min(var(--lav-radius-button), 1.125rem);
+  padding: calc(0.25rem - var(--lav-font-shift)) 1rem calc(0.25rem + var(--lav-font-shift));
+  font-size: 0.9375rem;
+}
+
+.dads-button[data-size="xs"] {
+  min-height: 1.75rem;
+  border-radius: min(var(--lav-radius-button), 0.875rem);
+  padding: 0.125rem 0.75rem;
+  font-size: var(--font-size-14);
+}
+
+/* 小さいボタンも、押せる範囲は高さ44pxにする */
+.dads-button:is([data-size="sm"], [data-size="xs"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 2.75rem;
+}
+
+.dads-button__icon {
+  flex-shrink: 0;
+  transition:
+    translate var(--lav-duration-slow) var(--lav-ease-spring),
+    scale var(--lav-duration-slow) var(--lav-ease-spring),
+    rotate var(--lav-duration-slow) var(--lav-ease-spring);
+}
+
+/*
+ * 入力欄
+ * data-size: lg / md / sm
+ */
+
+.dads-input-text {
+  display: block;
+  color: var(--lav-color-text);
+  font-weight: normal;
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-170);
+  font-family: var(--font-family-sans);
+  letter-spacing: 0.02em;
+}
+
+.dads-input-text__input {
+  box-sizing: border-box;
+  max-width: 100%;
+  border: 1px solid var(--lav-color-border-control);
+  border-radius: var(--lav-radius-field);
+  background-color: var(--lav-color-field);
+  padding: 0.5rem 1rem;
+  color: var(--lav-color-text);
+  font: inherit;
+  line-height: var(--line-height-140);
+  transition:
+    border-color var(--lav-duration-base) var(--lav-ease-out),
+    background-color var(--lav-duration-base) var(--lav-ease-out),
+    box-shadow var(--lav-duration-slow) var(--lav-ease-spring);
+}
+
+.dads-input-text__input::placeholder {
+  color: var(--lav-color-text-muted);
+  opacity: 1;
+}
+
+.dads-input-text__input[data-size="sm"] {
+  height: 2.5rem;
+}
+
+.dads-input-text__input[data-size="md"] {
+  height: 3rem;
+}
+
+.dads-input-text__input[data-size="lg"] {
+  height: 3.5rem;
+}
+
+.dads-input-text__input:read-only:not(:disabled) {
+  border-style: dashed;
+}
+
+@media (hover: hover) {
+  .dads-input-text__input:not(:read-only):hover {
+    border-color: var(--lav-color-link);
+  }
+}
+
+.dads-input-text__input:focus-visible {
+  border-color: var(--lav-color-focus);
+  outline: 2px solid var(--lav-color-focus);
+  outline-offset: -1px;
+  box-shadow: 0 0 0 5px var(--lav-color-soft-active);
+}
+
+.dads-input-text__input:is(:user-invalid, [aria-invalid="true"]):focus-visible {
+  outline-color: var(--lav-color-error);
+  box-shadow: 0 0 0 5px var(--lav-color-error-soft);
+}
+
+/* エラーになった瞬間に小さく揺れる */
+.dads-input-text__input[aria-invalid="true"] {
+  animation: lav-shake calc(var(--lav-duration-slow) * 0.7) var(--lav-ease-out);
+}
+
+.dads-input-text__input:is(:user-invalid, [aria-invalid="true"]),
+.dads-input-text__input:is(:user-invalid, [aria-invalid="true"]):hover {
+  border-color: var(--lav-color-error);
+}
+
+.dads-input-text__input:is(:disabled, [aria-disabled="true"]),
+.dads-input-text__input:is(:disabled, [aria-disabled="true"]):hover {
+  border-color: var(--lav-color-border);
+  background-color: var(--lav-color-disabled-bg);
+  color: var(--lav-color-disabled-text);
+}
+
+@media (forced-colors: active) {
+  .dads-input-text__input:is(:disabled, [aria-disabled="true"]),
+  .dads-input-text__input:is(:disabled, [aria-disabled="true"]):hover {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}
+
+.dads-input-text__error-text {
+  margin: var(--lav-space-8) 0 0;
+  display: block;
+  color: var(--lav-color-error);
+  animation: lav-drop var(--lav-duration-base) var(--lav-ease-out) backwards;
+}
+
+/*
+ * 選択欄
+ * 対応ブラウザのマウス操作では、選択肢の一覧もlavの見た目で開く
+ * data-size: lg / md / sm
+ */
+
+.dads-select {
+  display: block;
+  color: var(--lav-color-text);
+  font-weight: normal;
+  font-size: 1rem;
+  line-height: 1.7;
+  font-family: var(--font-family-sans);
+  letter-spacing: 0.02em;
+}
+
+.dads-select__control {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.dads-select__select {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+  box-sizing: border-box;
+  border-radius: var(--lav-radius-field);
+  border: 1px solid var(--lav-color-border-control);
+  background-color: var(--lav-color-field);
+  padding-right: 2.5rem;
+  padding-left: 1rem;
+  color: inherit;
+  font: inherit;
+  line-height: var(--line-height-140);
+  letter-spacing: inherit;
+  appearance: none;
+  transition:
+    border-color var(--lav-duration-base) var(--lav-ease-out),
+    background-color var(--lav-duration-base) var(--lav-ease-out),
+    box-shadow var(--lav-duration-slow) var(--lav-ease-spring);
+}
+
+.dads-select__select[data-size="sm"] {
+  height: 2.5rem;
+}
+
+.dads-select__select[data-size="md"] {
+  height: 3rem;
+}
+
+.dads-select__select[data-size="lg"] {
+  height: 3.5rem;
+}
+
+.dads-select__select:focus-visible {
+  border-color: var(--lav-color-focus);
+  outline: 2px solid var(--lav-color-focus);
+  outline-offset: -1px;
+  box-shadow: 0 0 0 5px var(--lav-color-soft-active);
+}
+
+@media (hover: hover) {
+  .dads-select__select:hover {
+    border-color: var(--lav-color-link);
+  }
+}
+
+.dads-select__select:is(:user-invalid, [aria-invalid="true"]):focus-visible {
+  outline-color: var(--lav-color-error);
+  box-shadow: 0 0 0 5px var(--lav-color-error-soft);
+}
+
+/* エラーになった瞬間に小さく揺れる */
+.dads-select__select[aria-invalid="true"] {
+  animation: lav-shake calc(var(--lav-duration-slow) * 0.7) var(--lav-ease-out);
+}
+
+.dads-select__select:is(:user-invalid, [aria-invalid="true"]) {
+  border-color: var(--lav-color-error);
+}
+
+@media (hover: hover) {
+  .dads-select__select:is(:user-invalid, [aria-invalid="true"]):hover {
+    border-color: var(--lav-color-error);
+  }
+}
+
+.dads-select__select:is(:disabled, [aria-disabled="true"]),
+.dads-select__select:is(:disabled, [aria-disabled="true"]):hover {
+  border: 1px solid var(--lav-color-border);
+  background-color: var(--lav-color-disabled-bg);
+  color: var(--lav-color-disabled-text);
+}
+
+@media (forced-colors: active) {
+  .dads-select__select {
+    color: ButtonText;
+    border-color: ButtonText;
+  }
+
+  .dads-select__select:is(:disabled, [aria-disabled="true"]),
+  .dads-select__select:is(:disabled, [aria-disabled="true"]):hover {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}
+
+.dads-select__chevron {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  right: 1rem;
+  bottom: 0;
+  margin-top: auto;
+  margin-bottom: auto;
+  width: 1rem;
+  height: 1rem;
+  color: var(--lav-color-link);
+  transition: rotate var(--lav-duration-slow) var(--lav-ease-spring);
+}
+
+.dads-select__select:is(:disabled, [aria-disabled="true"]) + .dads-select__chevron {
+  color: var(--lav-color-disabled-text);
+}
+
+@media (forced-colors: active) {
+  .dads-select__chevron {
+    color: ButtonText;
+  }
+
+  .dads-select__select:is(:disabled, [aria-disabled="true"]) + .dads-select__chevron {
+    color: GrayText;
+  }
+}
+
+.dads-select__error-text {
+  margin: 0.5rem 0 0 0;
+  display: block;
+  color: var(--lav-color-error);
+  animation: lav-drop var(--lav-duration-base) var(--lav-ease-out) backwards;
+}
+
+/* 開いている間は矢印が裏返る。:open に対応しないブラウザでは回らない */
+.dads-select__select:open + .dads-select__chevron {
+  rotate: calc(180deg * var(--lav-motion));
+}
+
+/* 選択肢の一覧。スマートフォンでは端末の標準の選び方を使う */
+@media (hover: hover) and (pointer: fine) {
+  @supports (appearance: base-select) {
+    .dads-select__select,
+    .dads-select__select::picker(select) {
+      appearance: base-select;
+    }
+
+    .dads-select__select {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .dads-select__select::picker-icon {
+      display: none;
+    }
+
+    .dads-select__select::picker(select) {
+      box-sizing: border-box;
+      margin-block: 0.5rem;
+      border: 0;
+      border-radius: calc(var(--lav-radius-field) + 0.375rem);
+      background-color: var(--lav-color-surface);
+      padding: 0.375rem;
+      box-shadow: var(--lav-shadow-lift);
+      color: var(--lav-color-text);
+      opacity: 0;
+      translate: 0 calc(-10px * var(--lav-motion));
+      scale: calc(1 - 0.05 * var(--lav-motion));
+      transform-origin: top;
+      transition:
+        opacity var(--lav-duration-base) var(--lav-ease-out),
+        translate var(--lav-duration-slow) var(--lav-ease-spring),
+        scale var(--lav-duration-slow) var(--lav-ease-spring),
+        display var(--lav-duration-base) allow-discrete,
+        overlay var(--lav-duration-base) allow-discrete;
+    }
+
+    .dads-select__select:open::picker(select) {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+
+    @starting-style {
+      .dads-select__select:open::picker(select) {
+        opacity: 0;
+        translate: 0 calc(-10px * var(--lav-motion));
+        scale: calc(1 - 0.05 * var(--lav-motion));
+      }
+    }
+
+    .dads-select__select option {
+      border-radius: var(--lav-radius-field);
+      padding: 0.5rem 0.75rem;
+      transition:
+        background-color var(--lav-duration-fast) var(--lav-ease-out),
+        padding var(--lav-duration-slow) var(--lav-ease-spring);
+    }
+
+    .dads-select__select option:is(:hover, :focus-visible) {
+      outline: 0;
+      background-color: var(--lav-color-soft);
+      padding-inline: calc(0.75rem + 4px * var(--lav-motion))
+        calc(0.75rem - 4px * var(--lav-motion));
+    }
+
+    .dads-select__select option:checked {
+      color: var(--lav-color-link);
+      font-weight: bold;
+    }
+
+    .dads-select__select option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+      color: var(--lav-color-link);
+    }
+  }
+}
