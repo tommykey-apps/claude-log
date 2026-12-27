@@ -1,6 +1,5 @@
-/* 色・書体・文字の大きさ・行間・角丸は tokens.css (@digital-go-jp/design-tokens 2.1.0) だけを使う。
-   トークン集に余白の値がないため、デジタル庁デザインシステムの 8 の倍数の規則に合わせて rem で定める。 */
 :root {
+  color-scheme: light dark;
   --space-4: 0.25rem;
   --space-8: 0.5rem;
   --space-16: 1rem;
@@ -18,22 +17,22 @@ body {
   font-family: var(--font-family-sans);
   font-size: var(--font-size-16);
   line-height: var(--line-height-175);
-  color: var(--color-neutral-solid-gray-900);
-  background: var(--color-neutral-white);
+  color: var(--lav-color-text);
+  background: var(--lav-color-bg);
 }
 
-a { color: var(--color-key-900); }
-a:hover { color: var(--color-key-1000); }
-:focus-visible { outline: var(--border-2) solid var(--color-key-600); outline-offset: var(--border-2); }
+a { color: var(--lav-color-link); }
+a:hover { color: var(--lav-color-link-hover); }
+:focus-visible { outline: var(--border-2) solid var(--lav-color-focus); outline-offset: var(--border-2); }
 
 header.site {
   display: flex;
   gap: var(--space-16);
   align-items: baseline;
   padding: var(--space-16) var(--space-24);
-  border-bottom: var(--border-1) solid var(--color-neutral-solid-gray-100);
+  border-bottom: var(--border-1) solid var(--lav-color-border);
 }
-.site-name { font-weight: var(--font-weight-700); text-decoration: none; color: var(--color-neutral-solid-gray-900); }
+.site-name { font-weight: var(--font-weight-700); text-decoration: none; color: var(--lav-color-text); }
 
 main { max-width: var(--content-max); margin: 0 auto; padding: var(--space-24); }
 
@@ -47,38 +46,20 @@ form.search { display: flex; flex-wrap: wrap; gap: var(--space-16); align-items:
 .field.project select { width: 100%; }
 form.search .hint { flex-basis: 100%; margin-top: calc(-1 * var(--space-8)); }
 .field label { font-weight: var(--font-weight-700); font-size: var(--font-size-16); }
-.hint { margin: 0; color: var(--color-neutral-solid-gray-600); font-size: var(--font-size-14); }
-input, select {
-  font: inherit;
-  padding: var(--space-8) var(--space-16);
-  border: var(--border-1) solid var(--color-neutral-solid-gray-600);
-  border-radius: var(--border-radius-8);
-  background: var(--color-neutral-white);
-  color: var(--color-neutral-solid-gray-900);
-}
-input::placeholder { color: var(--color-neutral-solid-gray-400); }
+.hint { margin: 0; color: var(--lav-color-text-muted); font-size: var(--font-size-14); }
+.field .dads-select__control { width: 100%; }
+input::placeholder { color: var(--lav-color-text-muted); }
 .actions { display: flex; gap: var(--space-16); align-items: center; }
-button.primary {
-  font: inherit;
-  font-weight: var(--font-weight-700);
-  padding: var(--space-8) var(--space-24);
-  border: none;
-  border-radius: var(--border-radius-8);
-  background: var(--color-key-600);
-  color: var(--color-neutral-white);
-  cursor: pointer;
-}
-button.primary:hover { background: var(--color-key-900); }
 a.secondary { font-size: var(--font-size-16); }
 
 /* 状態 */
-.loading, .count { color: var(--color-neutral-solid-gray-600); margin: 0 0 var(--space-8); }
+.loading, .count { color: var(--lav-color-text-muted); margin: 0 0 var(--space-8); }
 .empty { margin: var(--space-24) 0; }
 .notice.error {
   padding: var(--space-16);
-  border: var(--border-1) solid var(--color-semantic-error-1);
+  border: var(--border-1) solid var(--lav-color-error);
   border-radius: var(--border-radius-4);
-  color: var(--color-semantic-error-2);
+  color: var(--lav-color-error);
 }
 .notice.error p { margin: 0; }
 .notice.error p + p { margin-top: var(--space-8); }
@@ -90,32 +71,32 @@ table.results { width: 100%; border-collapse: collapse; }
   text-align: left;
   vertical-align: top;
   padding: var(--space-8) var(--space-16) var(--space-8) 0;
-  border-bottom: var(--border-1) solid var(--color-neutral-solid-gray-100);
+  border-bottom: var(--border-1) solid var(--lav-color-border);
 }
 .results th { font-weight: var(--font-weight-700); white-space: nowrap; }
 .results th a { color: inherit; }
 .num { text-align: right; white-space: nowrap; }
 .results th.num { text-align: right; }
 .nowrap { white-space: nowrap; }
-.path { font-family: var(--font-family-mono); font-size: var(--font-size-14); color: var(--color-neutral-solid-gray-600); word-break: break-all; }
-.snippet { font-size: var(--font-size-14); color: var(--color-neutral-solid-gray-600); min-width: 20rem; }
-mark { background: var(--color-primitive-yellow-200); color: var(--color-neutral-solid-gray-900); }
+.path { font-family: var(--font-family-mono); font-size: var(--font-size-14); color: var(--lav-color-text-muted); word-break: break-all; }
+.snippet { font-size: var(--font-size-14); color: var(--lav-color-text-muted); min-width: 20rem; }
+mark { background: var(--lav-color-soft-active); color: var(--lav-color-text); }
 
 .pager { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-24); }
 .pager a, .pager span { padding: var(--space-4) var(--space-8); }
-.pager span[aria-current] { font-weight: var(--font-weight-700); border-bottom: var(--border-2) solid var(--color-key-600); }
+.pager span[aria-current] { font-weight: var(--font-weight-700); border-bottom: var(--border-2) solid var(--lav-color-focus); }
 
 /* 会話の全文 */
 .back { margin: 0 0 var(--space-16); }
 dl.meta { display: grid; gap: var(--space-4); margin: 0 0 var(--space-32); }
 dl.meta div { display: flex; gap: var(--space-16); }
-dl.meta dt { min-width: 7rem; color: var(--color-neutral-solid-gray-600); }
+dl.meta dt { min-width: 7rem; color: var(--lav-color-text-muted); }
 dl.meta dd { margin: 0; }
 ol.messages { list-style: none; margin: 0; padding: 0; }
-.message { padding: var(--space-16) 0; border-top: var(--border-1) solid var(--color-neutral-solid-gray-100); }
+.message { padding: var(--space-16) 0; border-top: var(--border-1) solid var(--lav-color-border); }
 .message .who { margin: 0 0 var(--space-8); font-weight: var(--font-weight-700); }
-.message .who time { font-weight: var(--font-weight-400); color: var(--color-neutral-solid-gray-600); font-size: var(--font-size-14); margin-left: var(--space-8); }
-.message.assistant .who { color: var(--color-key-900); }
+.message .who time { font-weight: var(--font-weight-400); color: var(--lav-color-text-muted); font-size: var(--font-size-14); margin-left: var(--space-8); }
+.message.assistant .who { color: var(--lav-color-link); }
 .message .body { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 @media (max-width: 40rem) {

@@ -3,24 +3,32 @@
 <form class="search" method="get" action="/" data-loading-form>
   <div class="field grow">
     <label for="q">語句</label>
-    <input id="q" name="q" type="search" value="{{.Q}}" placeholder="例: セキュリティグループ" autocomplete="off" aria-describedby="q-hint">
+    <input class="dads-input-text__input" data-size="md" id="q" name="q" type="search" value="{{.Q}}" placeholder="例: セキュリティグループ" autocomplete="off" aria-describedby="q-hint">
   </div>
   <div class="field project">
     <label for="project">プロジェクト</label>
-    <select id="project" name="project">
+    <span class="dads-select"><span class="dads-select__control"><select class="dads-select__select" data-size="md" id="project" name="project">
       <option value="">すべて</option>
       {{range .Projects}}<option value="{{.}}"{{if eq . $.Project}} selected{{end}}>{{.}}</option>{{end}}
     </select>
+      <svg class="dads-select__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 17L3 8L4 7L12 15L20 7L21 8L12 17Z" fill="currentcolor" />
+      </svg>
+    </span></span>
   </div>
   <div class="field">
     <label for="order">並び順</label>
-    <select id="order" name="order">
+    <span class="dads-select"><span class="dads-select__control"><select class="dads-select__select" data-size="md" id="order" name="order">
       <option value="">新しい順</option>
       <option value="oldest"{{if .Oldest}} selected{{end}}>古い順</option>
     </select>
+      <svg class="dads-select__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 17L3 8L4 7L12 15L20 7L21 8L12 17Z" fill="currentcolor" />
+      </svg>
+    </span></span>
   </div>
   <div class="actions">
-    <button class="primary" type="submit">検索</button>
+    <button class="dads-button" data-type="solid-fill" data-size="md" type="submit">検索</button>
     {{if or .Q .Project}}<a class="secondary" href="/">条件を消す</a>{{end}}
   </div>
   <p class="hint" id="q-hint">3文字以上は全文検索、2文字以下は部分一致で探します。</p>

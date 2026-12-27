@@ -85,6 +85,18 @@ func TestIngestAndBrowse(t *testing.T) {
 	}
 }
 
+func TestLavStylesheet(t *testing.T) {
+	ts, _ := newServer(t)
+	for _, path := range []string{"/", "/sessions/nope"} {
+		if _, body := get(t, ts.URL+path); !strings.Contains(body, `href="/static/lav.css"`) {
+			t.Errorf("%s に lav.css の参照がない", path)
+		}
+	}
+	if code, css := get(t, ts.URL+"/static/lav.css"); code != 200 || !strings.Contains(css, "--lav-color-bg:") {
+		t.Errorf("lav.css の背景色を取得できない: %d", code)
+	}
+}
+
 func TestIngestRejects(t *testing.T) {
 	ts, _ := newServer(t)
 	for name, body := range map[string]string{
